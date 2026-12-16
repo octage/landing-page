@@ -15,6 +15,20 @@ document.querySelectorAll('.service-dialog').forEach((dialog) => {
   dialog.querySelector('.dialog-cta').addEventListener('click', () => dialog.close());
 });
 
+const productProcessDialog = document.querySelector('#product-process');
+document.querySelectorAll('.product-card .text-link').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    productProcessDialog.showModal();
+  });
+});
+productProcessDialog.querySelectorAll('.dialog-close, .product-process-close').forEach((button) => {
+  button.addEventListener('click', () => productProcessDialog.close());
+});
+productProcessDialog.addEventListener('click', (event) => {
+  if (event.target === productProcessDialog) productProcessDialog.close();
+});
+
 menuButton.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
   menuButton.setAttribute('aria-expanded', String(!isOpen));
@@ -48,13 +62,20 @@ document.querySelectorAll('.section-head, .service-card, .product-card, .process
 
 const form = document.querySelector('#contact-form');
 const status = document.querySelector('#form-status');
+const whatsappNumbers = ['5493625233001', '5493625355598'];
+const chooseWhatsappNumber = () => Math.random() < 0.5 ? whatsappNumbers[0] : whatsappNumbers[1];
+document.querySelectorAll('[data-whatsapp-link]').forEach((link) => {
+  link.addEventListener('click', () => {
+    link.href = `https://wa.me/${chooseWhatsappNumber()}`;
+  });
+});
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   status.className = 'form-note';
   if (!form.reportValidity()) return;
 
   const data = new FormData(form);
-  const phone = '5493625233001';
+  const phone = chooseWhatsappNumber();
   const message = [
     'Hola NUVIO, quiero consultar por un proyecto.',
     '',
