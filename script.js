@@ -29,6 +29,24 @@ productProcessDialog.addEventListener('click', (event) => {
   if (event.target === productProcessDialog) productProcessDialog.close();
 });
 
+const projectDetailDialog = document.querySelector('#project-detail');
+const projectDetailTitle = document.querySelector('#project-detail-title');
+const projectDetailDescription = document.querySelector('#project-detail-description');
+document.querySelectorAll('.project-detail-trigger').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    projectDetailTitle.textContent = link.dataset.projectTitle;
+    projectDetailDescription.textContent = link.dataset.projectDescription;
+    projectDetailDialog.showModal();
+  });
+});
+projectDetailDialog.querySelectorAll('.dialog-close, .project-detail-close').forEach((button) => {
+  button.addEventListener('click', () => projectDetailDialog.close());
+});
+projectDetailDialog.addEventListener('click', (event) => {
+  if (event.target === projectDetailDialog) projectDetailDialog.close();
+});
+
 menuButton.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
   menuButton.setAttribute('aria-expanded', String(!isOpen));
