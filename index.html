@@ -15,6 +15,21 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="intro-loader" aria-hidden="true">
+    <svg class="intro-n" viewBox="0 0 800 651" focusable="false">
+      <defs>
+        <linearGradient id="nl" gradientUnits="userSpaceOnUse" x1="150" y1="213" x2="110" y2="600"><stop offset="0" stop-color="#b63a00"/><stop offset=".32" stop-color="#f25800"/><stop offset="1" stop-color="#ff6c00"/></linearGradient>
+        <linearGradient id="nd" gradientUnits="userSpaceOnUse" x1="50" y1="180" x2="750" y2="470"><stop offset="0" stop-color="#ff8f05"/><stop offset=".5" stop-color="#ff6a00"/><stop offset="1" stop-color="#ff8200"/></linearGradient>
+        <linearGradient id="nr" gradientUnits="userSpaceOnUse" x1="690" y1="60" x2="670" y2="428"><stop offset="0" stop-color="#ff6200"/><stop offset=".6" stop-color="#e95200"/><stop offset="1" stop-color="#b83a00"/></linearGradient>
+        <mask id="ml" maskUnits="userSpaceOnUse" x="-60" y="-60" width="920" height="771"><path class="intro-draw intro-draw-1" pathLength="1" d="M126 640V190" stroke-width="220"/></mask>
+        <mask id="md" maskUnits="userSpaceOnUse" x="-60" y="-60" width="920" height="771"><path class="intro-draw intro-draw-2" pathLength="1" d="M-20 300Q130 110 250 180L560 470Q670 550 820 330" stroke-width="330"/></mask>
+        <mask id="mr" maskUnits="userSpaceOnUse" x="-60" y="-60" width="920" height="771"><path class="intro-draw intro-draw-3" pathLength="1" d="M672 450V20" stroke-width="220"/></mask>
+      </defs>
+      <g mask="url(#ml)"><path fill="url(#nl)" d="M36 262C36 232 65 207 101 207C122 207 142 215 158 228L217 284V484Q217 501 203 511L46 614Q36 618 36 607Z"/></g>
+      <g mask="url(#mr)"><path fill="url(#nr)" d="M761 42V378C761 406 735 434 701 434Q672 434 651 413L583 347V160Q583 140 602 127L747 38Q761 33 761 42Z"/></g>
+      <g mask="url(#md)"><path fill="url(#nd)" d="M36 268V232Q36 196 66 176L218 78Q256 54 296 82L655 407Q676 428 701 428C735 428 761 400 761 372V425Q761 453 737 472L598 567Q560 590 524 561L154 234C138 221 122 213 101 213C65 213 36 238 36 268Z"/></g>
+    </svg>
+  </div>
   <div class="announcement"><span>¿Tenés una idea para tu negocio? <a href="#contacto">Conversemos sobre tu proyecto <b>→</b></a></span></div>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Navegación principal">
