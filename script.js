@@ -70,7 +70,7 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.section-head, .sol-card, .prod-card, .process-line article, .project-placeholder, .intro-grid').forEach((element) => {
+document.querySelectorAll('.section-head, .sol-card, .prod-card, .projects-top, .case-card, .case-next, .process-line article, .project-placeholder, .intro-grid').forEach((element) => {
   element.classList.add('reveal');
   revealObserver.observe(element);
 });
