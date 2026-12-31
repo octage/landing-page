@@ -16,7 +16,7 @@ document.querySelectorAll('.service-dialog').forEach((dialog) => {
 });
 
 const productProcessDialog = document.querySelector('#product-process');
-document.querySelectorAll('.product-card .text-link').forEach((link) => {
+document.querySelectorAll('.product-card .text-link:not([data-product-page])').forEach((link) => {
   link.addEventListener('click', (event) => {
     event.preventDefault();
     productProcessDialog.showModal();
