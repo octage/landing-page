@@ -16,11 +16,8 @@ document.querySelectorAll('.service-dialog').forEach((dialog) => {
 });
 
 const productProcessDialog = document.querySelector('#product-process');
-document.querySelectorAll('.product-card .text-link:not([data-product-page])').forEach((link) => {
-  link.addEventListener('click', (event) => {
-    event.preventDefault();
-    productProcessDialog.showModal();
-  });
+document.querySelectorAll('[data-product-soon]').forEach((button) => {
+  button.addEventListener('click', () => productProcessDialog.showModal());
 });
 productProcessDialog.querySelectorAll('.dialog-close, .product-process-close').forEach((button) => {
   button.addEventListener('click', () => productProcessDialog.close());
@@ -73,7 +70,7 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.section-head, .service-card, .product-card, .process-line article, .project-placeholder, .intro-grid').forEach((element) => {
+document.querySelectorAll('.section-head, .sol-card, .prod-card, .process-line article, .project-placeholder, .intro-grid').forEach((element) => {
   element.classList.add('reveal');
   revealObserver.observe(element);
 });
